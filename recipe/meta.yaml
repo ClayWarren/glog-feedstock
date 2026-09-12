@@ -28,7 +28,16 @@ requirements:
   run:
 
 test:
+  requires:
+    - {{ compiler('cxx') }}
+    - cmake
+  files:
+    - probe-consumer
   commands:
+    - cmake -S probe-consumer -B consumer-build -G "NMake Makefiles" -DCMAKE_PREFIX_PATH="%LIBRARY_PREFIX%"  # [win]
+    - cmake --build consumer-build  # [win]
+    - consumer-build\consumer.exe  # [win]
+    - dumpbin /headers %LIBRARY_BIN%\glog.dll | findstr /I /C:"AA64 machine (ARM64)"  # [win]
     - test -f ${PREFIX}/lib/libglog${SHLIB_EXT}  # [unix]
     - if not exist %PREFIX%\\Library\\bin\\glog.dll exit 1  # [win]
 
