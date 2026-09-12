@@ -13,5 +13,8 @@ ninja install
 if errorlevel 1 exit 1
 
 set "PATH=%LIBRARY_BIN%;%PATH%"
+if not exist C:\glog-diagnostics mkdir C:\glog-diagnostics
+dumpbin /disasm stacktrace_unittest.exe > C:\glog-diagnostics\stacktrace-disassembly.txt
+dumpbin /pdata stacktrace_unittest.exe > C:\glog-diagnostics\stacktrace-unwind.txt
 ctest --output-on-failure
 if errorlevel 1 exit /b 1
